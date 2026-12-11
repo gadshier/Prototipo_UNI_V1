@@ -1,0 +1,251 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "./paleta.css";
+
+/*
+ * Tema UNI. Todos los colores viven en paleta.css; aquí solo se conectan con
+ * Tailwind y shadcn y se definen radios, sombras, tipografía y movimiento.
+ * No poner colores en este archivo.
+ */
+
+:root {
+  /* Puente con shadcn/ui: sus componentes siguen el tema sin tocarlos. */
+  --background: var(--fondo);
+  --foreground: var(--texto);
+  --card: var(--superficie);
+  --card-foreground: var(--texto);
+  --popover: var(--superficie);
+  --popover-foreground: var(--texto);
+  --primary: var(--acento);
+  --primary-foreground: var(--sobre-acento);
+  --secondary: var(--superficie-hundida);
+  --secondary-foreground: var(--texto);
+  --muted: var(--superficie-hundida);
+  --muted-foreground: var(--texto-suave);
+  --accent: var(--acento-suave);
+  --accent-foreground: var(--acento-fuerte);
+  --destructive: var(--estado-rojo);
+  --border: var(--linea);
+  --input: var(--linea-fuerte);
+  --ring: var(--acento);
+
+  /* Radios: control < tarjeta < panel. */
+  --radius: 0.625rem;
+  --radio-control: 0.625rem;
+  --radio-tarjeta: 0.75rem;
+  --radio-panel: 1rem;
+
+  /* Sombras con desplazamiento y difuminado (elevación, no decoración). */
+  --sombra-1: 0 1px 2px oklch(0.2 0.02 var(--tinte) / 0.06), 0 1px 1px oklch(0.2 0.02 var(--tinte) / 0.04);
+  --sombra-2: 0 4px 12px -2px oklch(0.2 0.02 var(--tinte) / 0.08), 0 2px 4px -2px oklch(0.2 0.02 var(--tinte) / 0.06);
+  --sombra-3: 0 18px 40px -12px oklch(0.2 0.02 var(--tinte) / 0.18), 0 6px 14px -6px oklch(0.2 0.02 var(--tinte) / 0.1);
+
+  /* Movimiento: UNA sola curva para toda la app (REGLAS_UNSLOP §7). */
+  --curva: cubic-bezier(0.22, 1, 0.36, 1);
+  --duracion-rapida: 150ms;
+  --duracion-media: 220ms;
+  --duracion-lenta: 320ms;
+
+  /* Alto del rótulo DEMO fijo (las vistas reservan este espacio). */
+  --alto-rotulo: 2rem;
+  /* Alto de la barra de la app en escritorio (MarcoPanel la usa para fijar su barra lateral). */
+  --alto-barra: 4rem;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Nombres propios del proyecto (preferirlos en código nuevo). */
+  --color-fondo: var(--fondo);
+  --color-superficie: var(--superficie);
+  --color-hundida: var(--superficie-hundida);
+  --color-texto: var(--texto);
+  --color-texto-suave: var(--texto-suave);
+  --color-linea: var(--linea);
+  --color-linea-fuerte: var(--linea-fuerte);
+  --color-acento: var(--acento);
+  --color-acento-fuerte: var(--acento-fuerte);
+  --color-acento-suave: var(--acento-suave);
+  --color-acento-borde: var(--acento-borde);
+  --color-sobre-acento: var(--sobre-acento);
+  --color-oro: var(--oro);
+  --color-oro-suave: var(--oro-suave);
+
+  --color-verde: var(--estado-verde);
+  --color-verde-texto: var(--estado-verde-texto);
+  --color-verde-suave: var(--estado-verde-suave);
+  --color-verde-borde: var(--estado-verde-borde);
+  --color-ambar: var(--estado-ambar);
+  --color-ambar-texto: var(--estado-ambar-texto);
+  --color-ambar-suave: var(--estado-ambar-suave);
+  --color-ambar-borde: var(--estado-ambar-borde);
+  --color-rojo: var(--estado-rojo);
+  --color-rojo-texto: var(--estado-rojo-texto);
+  --color-rojo-suave: var(--estado-rojo-suave);
+  --color-rojo-borde: var(--estado-rojo-borde);
+  --color-gris: var(--estado-gris);
+  --color-gris-texto: var(--estado-gris-texto);
+  --color-gris-suave: var(--estado-gris-suave);
+  --color-gris-borde: var(--estado-gris-borde);
+
+  --font-sans: var(--fuente-texto), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--fuente-titulo), "Arial Narrow", ui-sans-serif, system-ui, sans-serif;
+
+  /* Escala tipográfica (tamaño / interlineado). */
+  /* Mínimo del proyecto: 13 px (REGLAS_UNSLOP §1). */
+  --text-nota: 0.8125rem;
+  --text-nota--line-height: 1.125rem;
+  --text-cuerpo-sm: 0.875rem;
+  --text-cuerpo-sm--line-height: 1.375rem;
+  --text-cuerpo: 1rem;
+  --text-cuerpo--line-height: 1.5rem;
+  --text-subtitulo: 1.125rem;
+  --text-subtitulo--line-height: 1.625rem;
+  --text-titulo: 1.5rem;
+  --text-titulo--line-height: 2rem;
+  --text-titulo-xl: 2.25rem;
+  --text-titulo-xl--line-height: 2.625rem;
+  --text-cifra: 2.5rem;
+  --text-cifra--line-height: 1;
+  --text-cifra-xl: 3.5rem;
+  --text-cifra-xl--line-height: 1;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-control: var(--radio-control);
+  --radius-tarjeta: var(--radio-tarjeta);
+  --radius-panel: var(--radio-panel);
+
+  --shadow-1: var(--sombra-1);
+  --shadow-2: var(--sombra-2);
+  --shadow-3: var(--sombra-3);
+
+  /* Una sola curva: `ease-out`, `ease-in-out` y la transición por defecto la usan. */
+  --ease-out: var(--curva);
+  --ease-in-out: var(--curva);
+  --ease-salida: var(--curva);
+  --ease-movimiento: var(--curva);
+  --default-transition-timing-function: var(--curva);
+  --default-transition-duration: var(--duracion-rapida);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--acento);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: var(--acento-suave);
+    color: var(--acento-fuerte);
+  }
+
+  input,
+  textarea {
+    caret-color: var(--acento);
+  }
+
+  a {
+    text-underline-offset: 0.2em;
+  }
+
+  button,
+  [role="button"],
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--linea-fuerte) transparent;
+  }
+}
+
+/* Cifras alineadas en tablas, contadores y relojes. */
+@utility cifras {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" on;
+}
+
+/*
+ * Título de sección al estilo UNI: condensado, mayúsculas, peso 700.
+ * Solo para títulos cortos (≤ 3 palabras) y la marca. Nunca en rótulos,
+ * botones, navegación ni cuerpo (REGLAS_UNSLOP, choque 1).
+ */
+@utility titulo-seccion {
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+/*
+ * Aparece tras un breve retraso: evita el destello de «Cargando demo…» cuando
+ * el estado guardado se recupera al instante. Corre una sola vez.
+ */
+@keyframes aparecer-retrasado {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@utility aparecer-retrasado {
+  animation: aparecer-retrasado var(--duracion-media) var(--curva) 300ms both;
+}
+
+/* Respeto a quien pide menos movimiento: solo fundidos breves. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+}

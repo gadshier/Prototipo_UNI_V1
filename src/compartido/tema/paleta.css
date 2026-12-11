@@ -1,0 +1,90 @@
+/*
+ * PALETA UNI — el ÚNICO archivo que se edita para cambiar los colores de la app.
+ *
+ * Tema `granate` (por defecto y definitivo): valores medidos en los sistemas
+ * de la UNI (portal e Intralu).
+ * Tema `azul`: variante que queda en el código, sin selector en la interfaz.
+ * Se activa a mano poniendo data-tema="azul" en <html>.
+ *
+ * Tokens de cada tema:
+ *   --acento          color de marca (botón primario, enlaces, foco, títulos de sección)
+ *   --acento-fuerte   hover / presionado / texto de acento sobre fondo tenue
+ *   --acento-suave    fondo tenue de acento (fila o pestaña seleccionada)
+ *   --acento-borde    borde de elementos de acento tenues
+ *   --sobre-acento    texto e iconos encima de --acento
+ *   --oro, --oro-suave  detalle (cifras sobre granate, bandas suaves). Nunca un segundo acento.
+ *   --fondo, --superficie, --superficie-hundida, --texto, --texto-suave,
+ *   --linea (decorativa), --linea-fuerte (borde de campos y controles, 3:1)
+ *   --tinte           matiz OKLCH con que se tiñen las sombras
+ *
+ * Contrastes comprobados según WCAG 2.1.
+ */
+
+:root,
+[data-tema="granate"] {
+  --tinte: 29;
+  --acento: #711610;
+  --acento-fuerte: #5a0f0b;
+  --acento-suave: #f7eeec;
+  --acento-borde: #dcc3be;
+  --sobre-acento: #ffffff;
+  --oro: #e6d9aa;
+  --oro-suave: #f6efdc;
+
+  --fondo: #faf7f5;
+  --superficie: #ffffff;
+  --superficie-hundida: #f3eeeb;
+  --texto: #1f1a19;
+  --texto-suave: #5e5553;
+  --linea: #e3dcd8;
+  --linea-fuerte: #8a7f7b;
+}
+
+[data-tema="azul"] {
+  --tinte: 255;
+  --acento: oklch(0.45 0.14 255);
+  --acento-fuerte: oklch(0.37 0.13 255);
+  --acento-suave: oklch(0.96 0.018 255);
+  --acento-borde: oklch(0.86 0.05 255);
+  --sobre-acento: oklch(0.99 0.004 255);
+  --oro: oklch(0.88 0.06 90);
+  --oro-suave: oklch(0.96 0.03 90);
+
+  --fondo: oklch(0.985 0.003 255);
+  --superficie: oklch(1 0 0);
+  --superficie-hundida: oklch(0.965 0.005 255);
+  --texto: oklch(0.22 0.012 255);
+  --texto-suave: oklch(0.47 0.012 255);
+  --linea: oklch(0.9 0.006 255);
+  --linea-fuerte: oklch(0.6 0.01 255);
+}
+
+/*
+ * Colores de ESTADO: fijos en ambos temas.
+ * Nunca se usan solos: siempre van con icono o texto (ver ChipEstado).
+ *   verde = correcto / en ruta · ambar = advertencia / retraso
+ *   rojo  = incidencia / sin cupo · gris = sin señal / inactivo
+ * El rojo es carmesí (matiz 16–18, vivo y claro) para no confundirse con el
+ * granate (matiz 29, oscuro y apagado).
+ */
+:root {
+  --estado-verde: #1d7d3e;
+  --estado-verde-texto: #085023;
+  --estado-verde-suave: #e2f9e6;
+  --estado-verde-borde: #aedbb6;
+
+  --estado-ambar: #df911a;
+  --estado-ambar-texto: #804300;
+  --estado-ambar-suave: #fff4d3;
+  --estado-ambar-borde: #f0cb8d;
+
+  --estado-rojo: #db1643;
+  --estado-rojo-texto: #ba003a;
+  --estado-rojo-suave: #ffe4e7;
+  --estado-rojo-borde: #f7a6ae;
+
+  --estado-gris: #7d8086;
+  --estado-gris-texto: #4a4d53;
+  --estado-gris-suave: #f0f2f4;
+  --estado-gris-borde: #d2d4d7;
+}

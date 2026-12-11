@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema.json",
+  "style": "new-york",
+  "rsc": true,
+  "tsx": true,
+  "tailwind": {
+    "config": "",
+    "css": "src/compartido/tema/estilos.css",
+    "baseColor": "neutral",
+    "cssVariables": true,
+    "prefix": ""
+  },
+  "iconLibrary": "lucide",
+  "aliases": {
+    "components": "@/compartido/componentes",
+    "utils": "@/compartido/utilidades/cn",
+    "ui": "@/compartido/ui",
+    "lib": "@/compartido/utilidades",
+    "hooks": "@/compartido/ganchos"
+  }
+}

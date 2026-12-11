@@ -1,0 +1,212 @@
+/* Estilos encapsulados del mapa de La Burra UNI */
+
+.burra-mapa .leaflet-container {
+  background-color: var(--superficie-hundida);
+  font-family: var(--font-sans);
+  color: var(--texto);
+}
+
+/* Mapa base desaturado para que el trazado y los buses sean el foco */
+.burra-mapa .leaflet-tile-pane {
+  filter: saturate(0.42) contrast(0.95) brightness(1.03);
+}
+
+/* Atribución legible de OpenStreetMap */
+.burra-mapa .leaflet-control-attribution {
+  background: color-mix(in srgb, var(--superficie) 92%, transparent);
+  color: var(--texto-suave);
+  font-size: 13px;
+  line-height: 1.3;
+  padding: 2px 8px;
+}
+
+.burra-mapa .leaflet-control-attribution a {
+  color: var(--acento-fuerte);
+}
+
+/* Marcador del bus: objetivo táctil ≥ 44 px y transición lineal por tic */
+.burra-mapa .burra-marcador-bus {
+  background: transparent;
+  border: 0;
+}
+
+.burra-mapa:not(.burra-mapa-zoom) .burra-marcador-bus.burra-bus-suave {
+  transition: transform 1000ms linear;
+}
+
+.burra-mapa.burra-mapa-zoom .burra-marcador-bus,
+.burra-mapa .burra-marcador-bus.burra-bus-salto {
+  transition: none !important;
+}
+
+.burra-bus-boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.burra-bus-etiqueta {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 30px;
+  padding: 0 9px;
+  border-radius: 8px;
+  border: 2px solid var(--superficie);
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 2px 6px rgba(31, 26, 25, 0.24);
+  white-space: nowrap;
+}
+
+.burra-bus-etiqueta[data-seleccionado="true"] {
+  outline: 2px solid var(--acento);
+  outline-offset: 2px;
+}
+
+/* Punto «en vivo»: único elemento que late suavemente (REGLAS_UNSLOP §7) */
+.burra-punto-vivo {
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background-color: var(--superficie);
+  flex-shrink: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .burra-punto-vivo {
+    animation: burra-latido-vivo 1.8s ease-in-out infinite;
+  }
+}
+
+@keyframes burra-latido-vivo {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.8);
+  }
+}
+
+/* Marcador de paradero seleccionado */
+.burra-marcador-paradero {
+  background: transparent;
+  border: 0;
+}
+
+.burra-paradero-pin {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+}
+
+.burra-paradero-circulo {
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  border: 3px solid var(--superficie);
+  box-shadow: 0 2px 6px rgba(31, 26, 25, 0.28);
+}
+
+/* Paradero no seleccionado: punto visible pequeño, zona táctil de 44 px */
+.burra-paradero-punto {
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  border: 3px solid;
+  background: var(--superficie);
+}
+
+.burra-marcador-paradero:focus-visible {
+  outline: 2px solid var(--acento);
+  outline-offset: -6px;
+  border-radius: 9999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .burra-mapa .burra-marcador-bus.burra-bus-suave {
+    transition: none !important;
+  }
+}
+
+/* Marcador reducido del mapa de toda la flota: solo el número de unidad */
+.burra-bus-boton[data-compacto="true"] {
+  min-width: 32px;
+  min-height: 32px;
+}
+
+.burra-bus-etiqueta[data-compacto="true"] {
+  gap: 4px;
+  height: 24px;
+  padding: 0 6px;
+  border-radius: 6px;
+  font-size: 13px;
+}
+
+.burra-bus-etiqueta[data-compacto="true"] svg {
+  width: 11px;
+  height: 11px;
+}
+
+/* Destino común: Puerta 5 UNI, en granate (el único acento del mapa) */
+.burra-marcador-destino {
+  background: transparent;
+  border: 0;
+}
+
+.burra-destino {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+}
+
+.burra-destino span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 6px;
+  border: 2px solid var(--superficie);
+  background: var(--acento);
+  color: var(--sobre-acento);
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  box-shadow: 0 1px 3px rgba(31, 26, 25, 0.24);
+}
+
+/* Ruta cancelada: trazado rojo discontinuo y rótulo fijo «Ruta cancelada» */
+.burra-mapa path.burra-ruta-cancelada {
+  stroke: var(--estado-rojo);
+}
+
+.burra-mapa .leaflet-tooltip.burra-rotulo-cancelada {
+  background: var(--estado-rojo);
+  border: 2px solid var(--superficie);
+  color: var(--sobre-acento);
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 6px;
+  box-shadow: 0 2px 6px rgba(31, 26, 25, 0.24);
+  white-space: nowrap;
+}
+
+.burra-mapa .leaflet-tooltip.burra-rotulo-cancelada::before {
+  display: none;
+}
