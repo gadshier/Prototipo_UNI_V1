@@ -13,13 +13,12 @@ describe("Portada del portal único", () => {
     expect(screen.getByText(/20260001B/)).toBeInTheDocument();
 
     const enlaces = screen.getAllByRole("link");
-    expect(enlaces).toHaveLength(4);
+    expect(enlaces).toHaveLength(3);
     // En Vitest (sin la configuración de `trailingSlash` de Next) `next/link` quita la barra final.
     expect(enlaces.map((e) => e.getAttribute("href")?.replace(/\/$/, ""))).toEqual([
       "/integracion/intralu",
       "/integracion/mesa-de-partes",
       "/comedor/estudiante",
-      "/burra/estudiante",
     ]);
 
     expect(screen.getByRole("heading", { name: "Portal del alumno (INTRALU)" })).toBeInTheDocument();
@@ -28,10 +27,38 @@ describe("Portada del portal único", () => {
     expect(screen.getByRole("heading", { name: "La Burra UNI" })).toBeInTheDocument();
 
     expect(screen.getAllByText("Vista de muestra")).toHaveLength(2);
-    expect(screen.getAllByText("Demostración navegable")).toHaveLength(2);
+    expect(screen.getAllByText("Demostración navegable")).toHaveLength(1);
     expect(screen.getAllByText("Ver muestra")).toHaveLength(2);
-    expect(screen.getAllByText("Abrir demo")).toHaveLength(2);
+    expect(screen.getAllByText("Abrir demo")).toHaveLength(1);
 
     expect(screen.queryByRole("heading", { name: "Cómo se unen" })).not.toBeInTheDocument();
+  });
+
+  it("solo el Comedor queda habilitado; La Burra se muestra como «Próximamente», sin enlace", () => {
+    render(<Portada />);
+
+    expect(
+      screen
+        .getByRole("link", { name: /Comedor UNI/ })
+        .getAttribute("href")
+        ?.replace(/\/$/, ""),
+    ).toBe("/comedor/estudiante");
+
+    const tarjetaBurra = screen.getByRole("heading", { name: "La Burra UNI" }).closest("li");
+    expect(tarjetaBurra).not.toBeNull();
+    expect(tarjetaBurra).toHaveTextContent("Próximamente");
+    expect(tarjetaBurra?.querySelector("a")).toBeNull();
+    expect(tarjetaBurra).not.toHaveTextContent("Abrir demo");
+    expect(tarjetaBurra?.querySelector("[aria-disabled='true']")).not.toBeNull();
+
+    const hrefs = screen.getAllByRole("link").map((e) => e.getAttribute("href") ?? "");
+    expect(hrefs.some((h) => h.startsWith("/burra/"))).toBe(false);
+  });
+
+  it("el subtítulo ya no presenta el transporte como demostración disponible", () => {
+    render(<Portada />);
+    expect(
+      screen.getByText("Demostración del comedor, con acceso al portal del alumno y a la Mesa de Partes Virtual."),
+    ).toBeInTheDocument();
   });
 });
